@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Doctors | DocFinder</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <nav class="navbar">
+      <div class="logo"><h1><i class="fas fa-stethoscope"></i> DocFinder <span>| Find Doctors Near You</span></h1></div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="doctors.html" class="active">Find Doctors</a>
+        <a href="specialties.html">Specialties</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="add-clinic.html" class="btn-outline"><i class="fas fa-plus-circle"></i> Add Your Clinic</a>
+        <a href="admin-login.html" class="btn-reg"><i class="fas fa-user-shield"></i> Admin</a>
+      </div>
+    </nav>
+
+    <div class="page-header">
+      <h1>Find Doctors Near You</h1>
+      <p>Search, filter, and connect with the best healthcare professionals</p>
+    </div>
+
+    <div class="doctors-layout">
+      <aside class="filters-sidebar">
+        <h3><i class="fas fa-filter"></i> Filters</h3>
+        <div class="filter-group">
+          <label><i class="fas fa-map-marker-alt"></i> Location</label>
+          <input type="text" id="filterLocation" placeholder="Enter city">
+        </div>
+        <div class="filter-group">
+          <label><i class="fas fa-stethoscope"></i> Specialty</label>
+          <select id="filterSpecialty"><option value="all">All Specialties</option></select>
+        </div>
+        <div class="filter-group">
+          <label><i class="fas fa-star"></i> Minimum Rating</label>
+          <select id="filterRating"><option value="0">Any Rating</option><option value="4">4★ & above</option><option value="3">3★ & above</option></select>
+        </div>
+        <button class="btn-filter" onclick="applyFilters()"><i class="fas fa-search"></i> Apply Filters</button>
+        <button class="btn-reset" onclick="resetFilters()"><i class="fas fa-undo"></i> Reset</button>
+      </aside>
+
+      <div class="doctors-results">
+        <div class="results-header"><span id="resultCount">0 doctors found</span><select id="sortBy" onchange="applyFilters()"><option value="name">Sort by: Name</option><option value="rating">Sort by: Rating</option></select></div>
+        <div class="doctors-grid" id="doctorsList"><div class="loading-spinner"><i class="fas fa-spinner fa-pulse"></i> Loading doctors...</div></div>
+        <div class="pagination" id="pagination"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container"><div class="footer-grid"><div class="footer-col"><h4>📘 DocFinder</h4><a href="about.html">About Us</a></div><div class="footer-col"><h4>👤 For Patients</h4><a href="doctors.html">Search Doctors</a></div><div class="footer-col"><h4>🏥 For Clinics</h4><a href="add-clinic.html">Add Your Clinic</a></div></div><div class="copyright"><i class="far fa-copyright"></i> 2026 DocFinder</div></div>
+  </footer>
+
+  <script type="module" src="js/doctors.js"></script>
+</body>
+</html>

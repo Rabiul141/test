@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Profile | DocFinder</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <nav class="navbar">
+      <div class="logo"><h1><i class="fas fa-stethoscope"></i> DocFinder <span>| Find Doctors Near You</span></h1></div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="doctors.html">Find Doctors</a>
+        <a href="specialties.html">Specialties</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="add-clinic.html" class="btn-outline"><i class="fas fa-plus-circle"></i> Add Your Clinic</a>
+        <a href="admin-login.html" class="btn-reg"><i class="fas fa-user-shield"></i> Admin</a>
+      </div>
+    </nav>
+
+    <div class="breadcrumb"><a href="index.html">Home</a> <i class="fas fa-chevron-right"></i> <a href="doctors.html">Find Doctors</a> <i class="fas fa-chevron-right"></i> <span id="doctorName">Doctor Profile</span></div>
+
+    <div class="doctor-detail-grid" id="doctorDetail"><div class="loading-spinner"><i class="fas fa-spinner fa-pulse"></i> Loading doctor profile...</div></div>
+
+    <div class="similar-section"><div class="similar-header"><h3><i class="fas fa-user-plus"></i> Similar Doctors</h3><a href="doctors.html" class="view-all">View All <i class="fas fa-arrow-right"></i></a></div><div class="similar-doctors-grid" id="similarDoctors"></div></div>
+  </div>
+
+  <footer><div class="container"><div class="footer-grid"><div class="footer-col"><h4>📘 DocFinder</h4><a href="about.html">About Us</a></div></div><div class="copyright"><i class="far fa-copyright"></i> 2026 DocFinder</div></div></footer>
+
+  <script type="module" src="js/doctor-details.js"></script>
+</body>
+</html>

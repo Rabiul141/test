@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <meta name="description" content="Browse all medical specialties and find the best doctors by specialty. Search for General Physicians, Cardiologists, Dermatologists, Pediatricians and more.">
+  <meta name="keywords" content="medical specialties, doctor specialties, find doctor by specialty, cardiologist, dermatologist, pediatrician, general physician">
+  <meta name="author" content="DocFinder">
+  <meta name="theme-color" content="#0b5e7c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230b5e7c'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 13c-2.33 0-4.31-1.46-5.11-3.5h10.22c-.8 2.04-2.78 3.5-5.11 3.5z'/%3E%3C/svg%3E">
+  <title>Medical Specialties | DocFinder - Find Doctors by Specialty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Additional styles for specialties page */
+    .specialties-hero {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-light) 100%);
+      border-radius: var(--radius-lg);
+      padding: 40px 24px;
+      margin-bottom: 32px;
+      text-align: center;
+      color: white;
+    }
+    .specialties-hero h1 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .specialties-hero p {
+      font-size: 16px;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .specialties-hero .search-specialty-input {
+      max-width: 500px;
+      margin: 24px auto 0;
+      background: white;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      padding: 6px 6px 6px 20px;
+    }
+    .specialties-hero .search-specialty-input i {
+      color: var(--secondary);
+      font-size: 18px;
+    }
+    .specialties-hero .search-specialty-input input {
+      flex: 1;
+      border: none;
+      padding: 14px 12px;
+      font-size: 16px;
+      outline: none;
+      background: transparent;
+      font-family: inherit;
+    }
+    .specialties-hero .search-specialty-input button {
+      background: var(--secondary);
+      border: none;
+      padding: 10px 24px;
+      border-radius: 60px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .specialty-detail-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 20px;
+      transition: 0.2s;
+      border: 1px solid var(--gray);
+    }
+    .specialty-detail-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+    .specialty-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    .specialty-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .specialty-icon-lg {
+      width: 60px;
+      height: 60px;
+      background: #fef5e8;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+    }
+    .specialty-title h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+    .doctor-count {
+      background: var(--secondary);
+      color: white;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .specialty-description {
+      color: var(--text-light);
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+    .view-doctors-btn {
+      background: transparent;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      padding: 10px 24px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .view-doctors-btn:hover {
+      background: var(--primary);
+      color: white;
+    }
+    .no-results {
+      text-align: center;
+      padding: 60px;
+      background: white;
+      border-radius: var(--radius-lg);
+    }
+    @media (max-width: 768px) {
+      .specialties-hero h1 { font-size: 28px; }
+      .specialty-header { flex-direction: column; align-items: flex-start; }
+      .specialty-title h3 { font-size: 20px; }
+      .specialty-icon-lg { width: 50px; height: 50px; font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Mobile Bottom Navigation -->
+    <div class="mobile-bottom-nav">
+      <a href="index.html" class="mobile-nav-item"><i class="fas fa-home"></i><span>Home</span></a>
+      <a href="doctors.html" class="mobile-nav-item"><i class="fas fa-search"></i><span>Find</span></a>
+      <a href="add-clinic.html" class="mobile-nav-item"><i class="fas fa-plus-circle"></i><span>Add</span></a>
+      <a href="specialties.html" class="mobile-nav-item active"><i class="fas fa-stethoscope"></i><span>Specials</span></a>
+      <a href="admin-login.html" class="mobile-nav-item"><i class="fas fa-user-shield"></i><span>Admin</span></a>
+    </div>
+
+    <div class="container">
+      <!-- Desktop Navigation -->
+      <nav class="navbar">
+        <div class="logo">
+          <h1><i class="fas fa-stethoscope"></i> DocFinder <span>| Find Doctors Near You</span></h1>
+        </div>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="doctors.html">Find Doctors</a>
+          <a href="specialties.html" class="active">Specialties</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact</a>
+          <a href="add-clinic.html" class="btn-outline"><i class="fas fa-plus-circle"></i> Add Clinic</a>
+          <a href="admin-login.html" class="btn-reg"><i class="fas fa-user-shield"></i> Admin</a>
+        </div>
+      </nav>
+
+      <!-- Hero Section -->
+      <div class="specialties-hero">
+        <h1><i class="fas fa-stethoscope"></i> Browse Medical Specialties</h1>
+        <p>Find the right specialist for your health needs. Choose from our wide range of verified medical professionals.</p>
+        <div class="search-specialty-input">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchSpecialtyInput" placeholder="Search specialty..." aria-label="Search specialties">
+          <button id="clearSearchBtn"><i class="fas fa-times"></i></button>
+        </div>
+      </div>
+
+      <!-- Specialties List -->
+      <div class="section-header">
+        <h2><i class="fas fa-list"></i> All Specialties</h2>
+        <span id="resultCount" class="view-all">Loading...</span>
+      </div>
+      <div id="specialtiesListContainer">
+        <div class="loading-spinner"><i class="fas fa-spinner fa-pulse"></i> Loading specialties...</div>
+      </div>
+
+      <!-- Specialty Description Section for SEO -->
+      <div class="seo-content" style="margin: 48px 0 32px; padding: 24px; background: white; border-radius: var(--radius-lg);">
+        <h3 style="color: var(--primary); margin-bottom: 16px;">Why Choose DocFinder for Your Healthcare Needs?</h3>
+        <p style="color: var(--text-light); line-height: 1.6; margin-bottom: 16px;">
+          Finding the right doctor is crucial for your health. At DocFinder, we connect you with verified, experienced, 
+          and trusted healthcare professionals across various medical specialties. Whether you need a general physician 
+          for routine check-ups, a cardiologist for heart health, a dermatologist for skin care, or a pediatrician for 
+          your children - we have you covered.
+        </p>
+        <p style="color: var(--text-light); line-height: 1.6;">
+          Our platform ensures that all listed doctors are properly verified, and patient reviews are authentic. 
+          Search by specialty, location, or doctor name to find the perfect match for your healthcare journey.
+        </p>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col"><h4>📘 DocFinder</h4><a href="about.html">About Us</a><a href="contact.html">Contact</a></div>
+          <div class="footer-col"><h4>👤 For Patients</h4><a href="doctors.html">Search Doctors</a><a href="specialties.html">Specialties</a></div>
+          <div class="footer-col"><h4>🏥 For Clinics</h4><a href="add-clinic.html">Add Your Clinic</a></div>
+          <div class="footer-col"><h4>⚖️ Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms</a></div>
+        </div>
+        <div class="copyright"><i class="far fa-copyright"></i> 2026 DocFinder — Connecting Patients with Trusted Doctors</div>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { getDoctors, getSpecialties } from './js/supabase.js'
+
+    // Specialty icons and descriptions mapping
+    const specialtyIcons = {
+      'General Physician': 'fas fa-user-md',
+      'Cardiologist': 'fas fa-heartbeat',
+      'Dermatologist': 'fas fa-smile',
+      'Pediatrician': 'fas fa-child',
+      'Orthopedic': 'fas fa-bone',
+      'Gynaecologist': 'fas fa-female',
+      'Ophthalmologist': 'fas fa-eye',
+      'ENT Specialist': 'fas fa-ear-deaf',
+      'Neurologist': 'fas fa-brain',
+      'Psychiatrist': 'fas fa-brain',
+      'Dentist': 'fas fa-tooth',
+      'Urologist': 'fas fa-kidneys',
+      'Endocrinologist': 'fas fa-tachometer-alt',
+      'Oncologist': 'fas fa-ribbon',
+      'Rheumatologist': 'fas fa-joint',
+      'Nephrologist': 'fas fa-filter',
+      'Pulmonologist': 'fas fa-lungs'
+    }
+
+    const specialtyDescriptions = {
+      'General Physician': 'Provides primary care and treats common illnesses. Perfect for routine check-ups, fever, cough, and general health concerns.',
+      'Cardiologist': 'Specializes in heart health, treating conditions like high blood pressure, heart attacks, and arrhythmias.',
+      'Dermatologist': 'Expert in skin, hair, and nail conditions including acne, eczema, psoriasis, and cosmetic dermatology.',
+      'Pediatrician': 'Cares for infants, children, and adolescents. Handles developmental issues, vaccinations, and childhood illnesses.',
+      'Orthopedic': 'Treats bone, joint, muscle, and ligament conditions including fractures, arthritis, and sports injuries.',
+      'Gynaecologist': 'Specializes in women\'s reproductive health, pregnancy care, and hormonal disorders.',
+      'Ophthalmologist': 'Expert in eye care, vision problems, cataract surgery, and treatment of eye diseases.',
+      'ENT Specialist': 'Treats ear, nose, and throat conditions including sinusitis, hearing loss, and tonsillitis.',
+      'Neurologist': 'Specializes in brain, spine, and nervous system disorders including migraines, epilepsy, and stroke.',
+      'Psychiatrist': 'Mental health specialist treating depression, anxiety, bipolar disorder, and other psychiatric conditions.',
+      'Dentist': 'Cares for teeth and gums, performs cleanings, fillings, root canals, and cosmetic dentistry.',
+      'Urologist': 'Treats urinary tract and male reproductive system conditions including kidney stones and prostate issues.',
+      'Endocrinologist': 'Specializes in hormone-related disorders like diabetes, thyroid problems, and metabolic issues.',
+      'Oncologist': 'Cancer specialist providing diagnosis, chemotherapy, and cancer treatment plans.',
+      'Rheumatologist': 'Treats autoimmune and inflammatory conditions like arthritis, lupus, and gout.',
+      'Nephrologist': 'Kidney specialist treating chronic kidney disease, dialysis, and hypertension.',
+      'Pulmonologist': 'Lung and respiratory specialist treating asthma, COPD, pneumonia, and sleep apnea.'
+    }
+
+    const colorPalette = [
+      '#e3f2fd', '#ffebee', '#fce4ec', '#e8f5e9', '#fff3e0', '#f3e5f5', '#e0f7fa', '#fff8e1',
+      '#fbe9e7', '#e0f2f1', '#fce4ec', '#e8eaf6', '#f1f8e9', '#fff3e0', '#e0f7fa', '#ffebee'
+    ]
+
+    let allSpecialties = []
+    let doctorsData = []
+
+    async function loadSpecialtiesData() {
+      try {
+        const specialties = await getSpecialties()
+        const doctors = await getDoctors()
+        doctorsData = doctors
+        
+        // Count doctors per specialty
+        const specialtyCounts = {}
+        doctors.forEach(doc => {
+          if (doc.specialist) {
+            specialtyCounts[doc.specialist] = (specialtyCounts[doc.specialist] || 0) + 1
+          }
+        })
+        
+        allSpecialties = specialties.map((specialty, index) => ({
+          name: specialty,
+          count: specialtyCounts[specialty] || 0,
+          icon: specialtyIcons[specialty] || 'fas fa-stethoscope',
+          description: specialtyDescriptions[specialty] || `Find the best ${specialty} specialists in your area. Book appointments online with verified and experienced doctors.`,
+          color: colorPalette[index % colorPalette.length]
+        }))
+        
+        renderSpecialties(allSpecialties)
+        document.getElementById('resultCount').innerText = `${allSpecialties.length} Specialties Available`
+      } catch (error) {
+        console.error('Error loading specialties:', error)
+        document.getElementById('specialtiesListContainer').innerHTML = `
+          <div class="no-results">
+            <i class="fas fa-exclamation-triangle" style="font-size: 48px; color: var(--secondary); margin-bottom: 16px;"></i>
+            <h3>Unable to load specialties</h3>
+            <p>Please check your connection and try again.</p>
+            <button onclick="location.reload()" style="margin-top: 16px; padding: 10px 24px; background: var(--primary); color: white; border: none; border-radius: 40px; cursor: pointer;">Retry</button>
+          </div>
+        `
+      }
+    }
+
+    function renderSpecialties(specialties) {
+      const container = document.getElementById('specialtiesListContainer')
+      
+      if (!specialties.length) {
+        container.innerHTML = `
+          <div class="no-results">
+            <i class="fas fa-search" style="font-size: 48px; color: var(--secondary); margin-bottom: 16px;"></i>
+            <h3>No specialties found</h3>
+            <p>Try searching with different keywords.</p>
+          </div>
+        `
+        return
+      }
+      
+      container.innerHTML = specialties.map(specialty => `
+        <div class="specialty-detail-card" data-specialty="${specialty.name}">
+          <div class="specialty-header">
+            <div class="specialty-title">
+              <div class="specialty-icon-lg" style="background: ${specialty.color};">
+                <i class="${specialty.icon}"></i>
+              </div>
+              <h3>${specialty.name}</h3>
+            </div>
+            <span class="doctor-count"><i class="fas fa-user-md"></i> ${specialty.count} Doctors</span>
+          </div>
+          <p class="specialty-description">${specialty.description}</p>
+          <button class="view-doctors-btn" onclick="window.location.href='doctors.html?specialty=${encodeURIComponent(specialty.name)}'">
+            <i class="fas fa-search"></i> Find ${specialty.name} Near You
+          </button>
+        </div>
+      `).join('')
+    }
+
+    // Search functionality
+    function searchSpecialties() {
+      const searchTerm = document.getElementById('searchSpecialtyInput').value.toLowerCase()
+      
+      if (!searchTerm) {
+        renderSpecialties(allSpecialties)
+        document.getElementById('resultCount').innerText = `${allSpecialties.length} Specialties Available`
+        return
+      }
+      
+      const filtered = allSpecialties.filter(specialty => 
+        specialty.name.toLowerCase().includes(searchTerm)
+      )
+      
+      renderSpecialties(filtered)
+      document.getElementById('resultCount').innerText = `${filtered.length} Specialties Found`
+    }
+
+    // Clear search
+    function clearSearch() {
+      document.getElementById('searchSpecialtyInput').value = ''
+      renderSpecialties(allSpecialties)
+      document.getElementById('resultCount').innerText = `${allSpecialties.length} Specialties Available`
+    }
+
+    // Event listeners
+    document.getElementById('searchSpecialtyInput').addEventListener('input', searchSpecialties)
+    document.getElementById('clearSearchBtn').addEventListener('click', clearSearch)
+    
+    // Load data on page load
+    document.addEventListener('DOMContentLoaded', loadSpecialtiesData)
+  </script>
+</body>
+</html>

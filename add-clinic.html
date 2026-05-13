@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Your Clinic | DocFinder</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <nav class="navbar">
+      <div class="logo"><h1><i class="fas fa-stethoscope"></i> DocFinder <span>| Find Doctors Near You</span></h1></div>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="doctors.html">Find Doctors</a>
+        <a href="specialties.html">Specialties</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="add-clinic.html" class="active btn-outline"><i class="fas fa-plus-circle"></i> Add Your Clinic</a>
+        <a href="admin-login.html" class="btn-reg"><i class="fas fa-user-shield"></i> Admin</a>
+      </div>
+    </nav>
+
+    <div class="page-header"><h1><i class="fas fa-hospital-user"></i> Add Your Clinic</h1><p>Submit your details for verification. Admin will approve within 48 hours.</p></div>
+
+    <div class="form-container">
+      <form id="clinicForm" class="clinic-form">
+        <div class="form-row"><div class="form-group"><label><i class="fas fa-user-md"></i> Doctor's Name *</label><input type="text" id="docName" required></div><div class="form-group"><label><i class="fas fa-stethoscope"></i> Specialty *</label><select id="docSpecialty" required><option value="">Select</option><option>General Physician</option><option>Cardiologist</option><option>Dermatologist</option><option>Pediatrician</option><option>Orthopedic</option><option>Gynaecologist</option><option>Ophthalmologist</option><option>ENT Specialist</option></select></div></div>
+        <div class="form-row"><div class="form-group"><label><i class="fas fa-envelope"></i> Email</label><input type="email" id="docEmail"></div><div class="form-group"><label><i class="fas fa-phone"></i> Phone</label><input type="tel" id="docPhone"></div></div>
+        <div class="form-row"><div class="form-group"><label><i class="fas fa-map-marker-alt"></i> Clinic Address</label><input type="text" id="clinicAddress"></div><div class="form-group"><label><i class="fas fa-city"></i> City *</label><input type="text" id="clinicCity" required></div></div>
+        <div class="form-row"><div class="form-group"><label><i class="fas fa-clock"></i> Clinic Timings</label><input type="text" id="clinicTimings" placeholder="Mon-Sat 9am-5pm"></div><div class="form-group"><label><i class="fas fa-rupee-sign"></i> Consultation Fee</label><input type="text" id="consultationFee" placeholder="₹800"></div></div>
+        <div class="form-row"><div class="form-group"><label><i class="fas fa-calendar-alt"></i> Experience (years)</label><input type="number" id="experience"></div><div class="form-group"><label><i class="fas fa-language"></i> Languages</label><input type="text" id="languages" placeholder="English, Hindi"></div></div>
+        <div class="form-group full-width"><label><i class="fas fa-info-circle"></i> About Doctor</label><textarea id="doctorBio" rows="4" placeholder="Bio, qualifications..."></textarea></div>
+        <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Submit for Verification</button>
+        <p class="form-note" style="text-align:center; margin-top:16px; font-size:13px; color:#e67e22;">✅ Your submission will be reviewed by admin before going live</p>
+      </form>
+    </div>
+  </div>
+
+  <footer><div class="container"><div class="footer-grid"><div class="footer-col"><h4>📘 DocFinder</h4><a href="about.html">About Us</a></div></div><div class="copyright"><i class="far fa-copyright"></i> 2026 DocFinder</div></div></footer>
+
+  <script type="module" src="js/add-clinic.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <meta name="description" content="Find trusted doctors near you. Search by specialty, city, or doctor name. Book appointments online with verified healthcare professionals.">
+  <meta name="keywords" content="doctor search, find doctors, healthcare, medical appointment, clinic near me, best doctors">
+  <meta name="author" content="DocFinder">
+  <meta name="theme-color" content="#0b5e7c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230b5e7c'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 13c-2.33 0-4.31-1.46-5.11-3.5h10.22c-.8 2.04-2.78 3.5-5.11 3.5z'/%3E%3C/svg%3E">
+  <title>DocFinder | Find Trusted Doctors Near You - Book Appointment Online</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Mobile Bottom Navigation (App-like) -->
+    <div class="mobile-bottom-nav">
+      <a href="index.html" class="mobile-nav-item active"><i class="fas fa-home"></i><span>Home</span></a>
+      <a href="doctors.html" class="mobile-nav-item"><i class="fas fa-search"></i><span>Find</span></a>
+      <a href="add-clinic.html" class="mobile-nav-item"><i class="fas fa-plus-circle"></i><span>Add</span></a>
+      <a href="specialties.html" class="mobile-nav-item"><i class="fas fa-stethoscope"></i><span>Specials</span></a>
+      <a href="admin-login.html" class="mobile-nav-item"><i class="fas fa-user-shield"></i><span>Admin</span></a>
+    </div>
+
+    <div class="container">
+      <!-- Desktop Navigation -->
+      <nav class="navbar">
+        <div class="logo">
+          <h1><i class="fas fa-stethoscope"></i> DocFinder <span>| Find Doctors Near You</span></h1>
+        </div>
+        <div class="nav-links">
+          <a href="index.html" class="active">Home</a>
+          <a href="doctors.html">Find Doctors</a>
+          <a href="specialties.html">Specialties</a>
+          <a href="about.html">About Us</a>
+          <a href="contact.html">Contact</a>
+          <a href="add-clinic.html" class="btn-outline"><i class="fas fa-plus-circle"></i> Add Clinic</a>
+          <a href="admin-login.html" class="btn-reg"><i class="fas fa-user-shield"></i> Admin</a>
+        </div>
+      </nav>
+
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="hero-badge"><i class="fas fa-heartbeat"></i> Your Health, Our Priority</div>
+            <h1>Find The Right Doctor <span class="highlight">Near You</span></h1>
+            <p>Search, compare and connect with trusted doctors in your area. Quality healthcare is now just a click away.</p>
+            <div class="hero-stats">
+              <div class="stat-item"><div class="stat-icon trust"><i class="fas fa-user-check"></i></div><div class="stat-text"><h3>Trusted Doctors</h3><p>Verified & experienced</p></div></div>
+              <div class="stat-item"><div class="stat-icon easy"><i class="fas fa-magic"></i></div><div class="stat-text"><h3>Easy Search</h3><p>Quick & convenient</p></div></div>
+              <div class="stat-item"><div class="stat-icon accurate"><i class="fas fa-map-marked-alt"></i></div><div class="stat-text"><h3>Accurate Info</h3><p>Address, timing & more</p></div></div>
+            </div>
+          </div>
+          <div class="hero-image">
+            <div class="doc-illus">
+              <i class="fas fa-user-md"></i>
+              <i class="fas fa-notes-medical"></i>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search Section -->
+      <div class="search-section">
+        <div class="search-location">
+          <i class="fas fa-map-pin"></i>
+          <input type="text" id="homeLocationInput" placeholder="📍 City or Location" aria-label="Search by location">
+        </div>
+        <div class="search-specialty">
+          <i class="fas fa-stethoscope"></i>
+          <select id="homeSpecialtySelect" aria-label="Select specialty">
+            <option value="all">All Specialities</option>
+          </select>
+        </div>
+        <button class="search-btn" id="homeSearchBtn"><i class="fas fa-search"></i> Search</button>
+        <a href="doctors.html" class="view-all-link">View All <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <!-- Specialties Grid -->
+      <div class="specialties-wrapper">
+        <div class="section-header">
+          <h2><i class="fas fa-stethoscope"></i> Browse By Speciality</h2>
+          <a href="specialties.html" class="view-all">View all <i class="fas fa-angle-double-right"></i></a>
+        </div>
+        <div class="specialties-grid" id="specialtiesGrid">
+          <div class="loading-spinner"><i class="fas fa-spinner fa-pulse"></i> Loading...</div>
+        </div>
+      </div>
+
+      <!-- Featured Doctors -->
+      <div class="featured-doctors">
+        <div class="section-header">
+          <h2><i class="fas fa-star"></i> Featured Doctors</h2>
+          <a href="doctors.html" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <p class="section-subtitle">⭐ Top rated and most trusted doctors in your area ⭐</p>
+        <div class="doctors-row" id="featuredDoctors">
+          <div class="loading-spinner"><i class="fas fa-spinner fa-pulse"></i> Loading doctors...</div>
+        </div>
+      </div>
+
+      <!-- Stats Banner -->
+      <div class="stats-banner">
+        <div class="stat-block"><h3 id="doctorCount">🩺 0+</h3><p>Trusted Doctors</p></div>
+        <div class="stat-block"><h3>🏙️ 50+</h3><p>Cities Covered</p></div>
+        <div class="stat-block"><h3>😊 10,000+</h3><p>Happy Patients</p></div>
+        <div class="stat-block"><h3>✅ 100%</h3><p>Verified Info</p></div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col"><h4>📘 DocFinder</h4><a href="about.html">About Us</a><a href="contact.html">Contact</a></div>
+          <div class="footer-col"><h4>👤 For Patients</h4><a href="doctors.html">Search Doctors</a><a href="#">Book Appointment</a></div>
+          <div class="footer-col"><h4>🏥 For Clinics</h4><a href="add-clinic.html">Add Your Clinic</a></div>
+          <div class="footer-col"><h4>⚖️ Legal</h4><a href="#">Privacy Policy</a><a href="#">Terms</a></div>
+        </div>
+        <div class="copyright"><i class="far fa-copyright"></i> 2026 DocFinder — Connecting Patients with Trusted Doctors</div>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="js/home.js"></script>
+</body>
+</html>

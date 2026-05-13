@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | DocFinder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div class="admin-container">
+    <div class="sidebar">
+      <div class="sidebar-logo"><h2><i class="fas fa-stethoscope"></i> DocFinder</h2><p>Admin Dashboard</p></div>
+      <div class="nav-item active" onclick="showPanel('addDoctor')"><i class="fas fa-plus-circle"></i> Add Doctor</div>
+      <div class="nav-item" onclick="showPanel('verifyClinics')"><i class="fas fa-check-double"></i> Verify Clinics <span id="pendingBadge" style="background:#e67e22;color:white;border-radius:20px;padding:2px 8px;font-size:11px;margin-left:auto;">0</span></div>
+      <div class="nav-item" onclick="showPanel('manageDoctors')"><i class="fas fa-users"></i> Manage Doctors</div>
+      <div class="nav-item" onclick="showPanel('statistics')"><i class="fas fa-chart-line"></i> Statistics</div>
+      <div style="margin-top:40px;padding-top:20px;border-top:1px solid #1f4b62;"><div class="nav-item" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</div></div>
+    </div>
+
+    <div class="main-content">
+      <div class="admin-header"><h1><i class="fas fa-shield-alt"></i> Admin Control Panel</h1><div class="admin-badge" id="adminInfo"><i class="fas fa-user-shield"></i> Loading...</div></div>
+
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card"><div class="stat-icon"><i class="fas fa-user-md"></i></div><div class="stat-info"><h3 id="totalDoctors">0</h3><p>Total Doctors</p></div></div>
+        <div class="stat-card"><div class="stat-icon"><i class="fas fa-clock"></i></div><div class="stat-info"><h3 id="pendingVerification">0</h3><p>Pending Verification</p></div></div>
+        <div class="stat-card"><div class="stat-icon"><i class="fas fa-check-circle"></i></div><div class="stat-info"><h3 id="verifiedDoctors">0</h3><p>Verified Doctors</p></div></div>
+        <div class="stat-card"><div class="stat-icon"><i class="fas fa-city"></i></div><div class="stat-info"><h3 id="totalCities">0</h3><p>Cities Covered</p></div></div>
+      </div>
+
+      <div id="addDoctorPanel" class="form-panel">
+        <div class="form-title"><i class="fas fa-user-plus"></i> Add New Doctor</div>
+        <form id="addDoctorForm">
+          <div class="form-grid">
+            <div class="form-group"><label>Doctor Name *</label><input type="text" id="docName" required></div>
+            <div class="form-group"><label>Specialist *</label><input type="text" id="docSpecialist" required></div>
+            <div class="form-group"><label>City *</label><input type="text" id="docCity" required></div>
+            <div class="form-group"><label>Email</label><input type="email" id="docEmail"></div>
+            <div class="form-group"><label>Phone</label><input type="text" id="docPhone"></div>
+            <div class="form-group"><label>Clinic Address</label><input type="text" id="docAddress"></div>
+            <div class="form-group"><label>Clinic Timing</label><input type="text" id="docTiming" placeholder="Mon-Sat 9am-5pm"></div>
+            <div class="form-group"><label>Consultation Fee</label><input type="text" id="docFee"></div>
+            <div class="form-group"><label>Experience (years)</label><input type="number" id="docExperience"></div>
+            <div class="form-group"><label>Rating</label><input type="number" step="0.1" id="docRating" value="4.5"></div>
+            <div class="form-group full-width"><label>About Doctor</label><textarea id="docAbout" rows="3"></textarea></div>
+          </div>
+          <button type="submit" class="btn-submit"><i class="fas fa-save"></i> Add Doctor</button>
+        </form>
+      </div>
+
+      <div id="verifyClinicsPanel" class="verification-panel" style="display:none;">
+        <div class="form-title"><i class="fas fa-clinic-medical"></i> Pending Submissions</div>
+        <div class="table-container"><table id="pendingTable"><thead><tr><th>ID</th><th>Name</th><th>Specialist</th><th>City</th><th>Email</th><th>Status</th><th>Actions</th></tr></thead><tbody id="pendingTableBody"><tr><td colspan="7" class="loading">Loading...</td></tr></tbody></table></div>
+      </div>
+
+      <div id="manageDoctorsPanel" style="display:none;">
+        <div class="form-title"><i class="fas fa-edit"></i> Manage Doctors</div>
+        <div class="table-container"><input type="text" id="searchDoctor" placeholder="🔍 Search by name or city..." style="width:100%;padding:12px;margin-bottom:20px;border:1px solid #e2edf2;border-radius:40px;"><table id="doctorsTable"><thead><tr><th>ID</th><th>Name</th><th>Specialist</th><th>City</th><th>Status</th><th>Actions</th></tr></thead><tbody id="doctorsTableBody"><tr><td colspan="6" class="loading">Loading...</td></tr></tbody></table></div>
+      </div>
+
+      <div id="statisticsPanel" style="display:none;">
+        <div class="form-title"><i class="fas fa-chart-pie"></i> Statistics</div>
+        <div class="stats-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:30px;"><div class="stat-card"><div class="stat-icon"><i class="fas fa-chart-bar"></i></div><div class="stat-info"><h3 id="verifiedCount">0</h3><p>Verified Doctors</p></div></div><div class="stat-card"><div class="stat-icon"><i class="fas fa-hourglass-half"></i></div><div class="stat-info"><h3 id="pendingCount">0</h3><p>Pending</p></div></div></div>
+        <div class="table-container"><h4 style="margin-bottom:16px;">📊 Specialty-wise Distribution</h4><div id="specialtyStats"></div></div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="js/admin-dashboard.js"></script>
+</body>
+</html>
